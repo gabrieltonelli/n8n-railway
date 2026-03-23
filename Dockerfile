@@ -1,9 +1,11 @@
-# Imagen oficial estable de n8n
-FROM docker.n8n.io/n8nio/n8n
+FROM docker.n8n.io/n8nio/n8n:1.107.4
+
 USER root
-RUN npm install -g x
+
+# Crear el directorio y asegurar permisos correctos
+RUN mkdir -p /home/node/.n8n \
+    && chown -R node:node /home/node/.n8n
+
 USER node
-# Puerto que usa n8n
-EXPOSE 5678
-# Comando de inicio
+
 CMD ["n8n", "start"]
